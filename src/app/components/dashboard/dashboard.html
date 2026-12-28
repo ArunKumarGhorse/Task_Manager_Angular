@@ -1,0 +1,59 @@
+<div class="dashboard">
+
+    <div class="welcome">
+        <div>
+            <h1>Welcome Back, Arun!</h1>
+            <p>Here's what's happening with your tasks today.</p>
+        </div>
+        <button class="add-btn" routerLink="/newTask">+ Add New Task</button>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card">
+            <p>Total Tasks</p>
+            <h2>{{stats.total}}</h2>
+            <span>All your tasks</span>
+        </div>
+
+        <div class="stat-card">
+            <p>In Progress</p>
+            <h2>{{stats.inprogress}}</h2>
+            <span class="blue">Currently working</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Pending</p>
+            <h2>{{stats.pending}}</h2>
+            <span class="orange">Yet to start</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Completed</p>
+            <h2>{{stats.completed}}</h2>
+            <span class="green">Great progress!</span>
+        </div>
+    </div>
+
+    <div class="recent">
+        <div class="section-header">
+            <h2>Recent Tasks</h2>
+            <a routerLink="/tasks">View All</a>
+        </div>
+
+        <div class="task-row" *ngFor="let task of recentTasks">
+            <div>
+                <h3>{{ task.title }}</h3>
+                <p>{{ task.dueDate }}</p>
+            </div>
+
+            <span class="priority" [ngClass]="task.priority">
+                {{ task.priority }}
+            </span>
+
+            <span class="status" [ngClass]="task.status">
+                {{ task.status }}
+            </span>
+        </div>
+    </div>
+
+</div>

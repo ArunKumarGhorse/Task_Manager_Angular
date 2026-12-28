@@ -1,0 +1,125 @@
+<div class="tasks-page">
+
+    <div class="page-header">
+        <div>
+            <h1>All Tasks</h1>
+            <p>Manage, organize and track all your tasks.</p>
+        </div>
+
+        <button class="add-btn" routerLink="/newTask">+ Add New Task</button>
+    </div>
+
+    <div class="task-stats">
+        <div class="mini-card">
+            <span>Total Tasks</span>
+            <h2>{{stats.total}}</h2>
+        </div>
+
+        <div class="mini-card">
+            <span>In Progress</span>
+            <h2 class="blue">{{stats.inprogress}}</h2>
+        </div>
+
+        <div class="mini-card">
+            <span>Pending</span>
+            <h2 class="orange">{{stats.pending}}</h2>
+        </div>
+
+        <div class="mini-card">
+            <span>Completed</span>
+            <h2 class="green">{{stats.completed}}</h2>
+        </div>
+    </div>
+
+    <div class="task-container">
+
+        <div class="task-toolbar">
+            <div>
+                <h2>Task List</h2>
+                <p>All your tasks in one place</p>
+            </div>
+
+            <div class="filters">
+                <input type="text" placeholder="🔍 Search tasks..." [(ngModel)]="searchText">
+
+                <select [(ngModel)]="selectedStatus">
+                    <option value="all">All Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="inprogress">In Progress</option>
+                    <option value="completed">Completed</option>
+                </select>
+
+                <select [(ngModel)]="selectedPriority">
+                    <option value="all">All Priority</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Task Name</th>
+                        <th>Due Date</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @for (task of filteredTasks; track task.id) {
+                    <tr>
+                        <td>
+                            <strong>{{ task.title }}</strong>
+                            <small>{{ task.description }}</small>
+                        </td>
+
+                        <td>{{ task.dueDate }}</td>
+
+                        <td>
+                            <span class="priority" [class]=" 'priority ' + task.priority">
+                                {{ task.priority }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="status" [class]="'status ' + task.status">
+                                {{ task.status }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <button class="action-btn" (click)="onEdit(task)">✏️</button>
+                            <button class="action-btn" (click)="onDelete(task.id)">🗑️</button>
+                        </td>
+                    </tr>
+
+                    } @empty {
+                    <tr>
+                        <td colspan="5">No tasks found. Create your first task!</td>
+                    </tr>
+                    }
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pagination">
+            <span>Showing {{ filteredTasks.length }} tasks</span>https://github.com/ArunKumarGhorse/Task_Manager_Angular.git
+            <div>
+                <button>Previous</button>
+                <button class="current">1</button>
+                <button>2</button>
+                <button>3</button>
+                <button>Next</button>
+            </div>
+        </div>
+
+    </div>
+
+</div>
